@@ -1,0 +1,1320 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VJEC Driver Portal</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Outfit:wght@300;400;500;600&display=swap"
+        rel="stylesheet" />
+    <!-- jsQR for QR decoding from camera -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jsQR/1.4.0/jsQR.min.js"></script>
+    <style>
+        :root {
+            --maroon: #800020;
+            --maroon-dark: #5a0016;
+            --maroon-deeper: #3d000f;
+            --gold: #C9A84C;
+            --gold-light: #e8c96a;
+            --white: #ffffff;
+            --bg: #0c0c0e;
+            --surface: #141418;
+            --surface2: #1c1c22;
+            --border: rgba(255, 255, 255, 0.07);
+            --text: rgba(255, 255, 255, 0.9);
+            --muted: rgba(255, 255, 255, 0.4);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* ── LOGIN SCREEN ── */
+        #loginScreen {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            background:
+                radial-gradient(ellipse 60% 50% at 50% 0%, rgba(128, 0, 32, 0.3) 0%, transparent 70%),
+                var(--bg);
+        }
+
+        .login-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            width: 100%;
+            max-width: 400px;
+            overflow: hidden;
+            box-shadow: 0 40px 80px rgba(0, 0, 0, 0.5);
+        }
+
+        .login-top {
+            background: linear-gradient(135deg, var(--maroon-deeper), var(--maroon));
+            padding: 40px 32px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .login-top::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(circle, rgba(201, 168, 76, 0.1) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+
+        .login-icon {
+            font-size: 56px;
+            display: block;
+            margin-bottom: 16px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .login-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--white);
+            position: relative;
+            z-index: 1;
+        }
+
+        .login-sub {
+            color: var(--gold);
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-top: 6px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .login-body {
+            padding: 32px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 8px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 14px 16px;
+            background: var(--surface2);
+            border: 1.5px solid var(--border);
+            border-radius: 10px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 15px;
+            color: var(--text);
+            outline: none;
+            transition: all 0.2s;
+        }
+
+        .form-input:focus {
+            border-color: rgba(128, 0, 32, 0.6);
+            box-shadow: 0 0 0 3px rgba(128, 0, 32, 0.15);
+        }
+
+        .form-input::placeholder {
+            color: var(--muted);
+        }
+
+        .hint-box {
+            background: rgba(201, 168, 76, 0.08);
+            border: 1px solid rgba(201, 168, 76, 0.2);
+            border-radius: 10px;
+            padding: 12px 16px;
+            font-size: 12px;
+            color: rgba(201, 168, 76, 0.8);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .hint-box strong {
+            color: var(--gold);
+        }
+
+        .btn-login {
+            width: 100%;
+            background: var(--maroon);
+            color: var(--white);
+            border: none;
+            padding: 16px;
+            border-radius: 10px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 15px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-login:hover {
+            background: var(--maroon-dark);
+            transform: translateY(-1px);
+            box-shadow: 0 8px 24px rgba(128, 0, 32, 0.4);
+        }
+
+        .error-box {
+            background: rgba(220, 38, 38, 0.1);
+            border: 1px solid rgba(220, 38, 38, 0.3);
+            color: #f87171;
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-size: 13px;
+            margin-bottom: 16px;
+            display: none;
+        }
+
+        .error-box.show {
+            display: block;
+        }
+
+        .back-link {
+            text-align: center;
+            margin-top: 16px;
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        .back-link a {
+            color: var(--gold);
+            text-decoration: none;
+        }
+
+        /* ── DRIVER APP ── */
+        #driverApp {
+            display: none;
+            min-height: 100vh;
+        }
+
+        .app-header {
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            padding: 16px 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .app-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .app-logo {
+            width: 40px;
+            height: 40px;
+            background: var(--maroon);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--gold);
+        }
+
+        .app-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--white);
+        }
+
+        .app-sub {
+            font-size: 11px;
+            color: var(--muted);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .driver-badge {
+            background: rgba(201, 168, 76, 0.1);
+            border: 1px solid rgba(201, 168, 76, 0.2);
+            color: var(--gold);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .driver-badge::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            background: var(--gold);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.4;
+            }
+        }
+
+        .btn-logout {
+            background: none;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: var(--muted);
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-logout:hover {
+            border-color: rgba(255, 255, 255, 0.3);
+            color: var(--text);
+        }
+
+        /* ── MAIN SCANNER ── */
+        .scanner-main {
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 40px 24px;
+        }
+
+        .scanner-header {
+            text-align: center;
+            margin-bottom: 36px;
+        }
+
+        .scanner-header h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 40px;
+            color: var(--white);
+            margin-bottom: 8px;
+        }
+
+        .scanner-header p {
+            color: var(--muted);
+            font-size: 15px;
+            font-weight: 300;
+        }
+
+        /* SCANNER BOX */
+        .scanner-box {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            overflow: hidden;
+            margin-bottom: 24px;
+        }
+
+        .scanner-controls {
+            padding: 20px 24px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .scanner-status-indicator {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 13px;
+        }
+
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--muted);
+        }
+
+        .status-dot.active {
+            background: #4ade80;
+            box-shadow: 0 0 8px rgba(74, 222, 128, 0.5);
+            animation: pulse 1.5s infinite;
+        }
+
+        .status-dot.error {
+            background: #f87171;
+        }
+
+        .btn-scan {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--maroon);
+            color: var(--white);
+            border: none;
+            padding: 12px 24px;
+            border-radius: 10px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-scan:hover {
+            background: var(--maroon-dark);
+            transform: translateY(-1px);
+        }
+
+        .btn-scan.stop {
+            background: rgba(220, 38, 38, 0.2);
+            color: #f87171;
+            border: 1px solid rgba(220, 38, 38, 0.3);
+        }
+
+        .btn-scan.stop:hover {
+            background: rgba(220, 38, 38, 0.3);
+        }
+
+        /* VIDEO CONTAINER */
+        .video-container {
+            position: relative;
+            background: #000;
+            display: none;
+        }
+
+        .video-container.active {
+            display: block;
+        }
+
+        #scannerVideo {
+            width: 100%;
+            display: block;
+            max-height: 380px;
+            object-fit: cover;
+        }
+
+        /* Overlay on video */
+        .video-overlay {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            pointer-events: none;
+        }
+
+        .viewfinder {
+            width: 200px;
+            height: 200px;
+            position: relative;
+        }
+
+        .vf-corner {
+            position: absolute;
+            width: 28px;
+            height: 28px;
+            border-color: var(--gold);
+            border-style: solid;
+        }
+
+        .vf-corner.tl {
+            top: 0;
+            left: 0;
+            border-width: 3px 0 0 3px;
+            border-radius: 4px 0 0 0;
+        }
+
+        .vf-corner.tr {
+            top: 0;
+            right: 0;
+            border-width: 3px 3px 0 0;
+            border-radius: 0 4px 0 0;
+        }
+
+        .vf-corner.bl {
+            bottom: 0;
+            left: 0;
+            border-width: 0 0 3px 3px;
+            border-radius: 0 0 0 4px;
+        }
+
+        .vf-corner.br {
+            bottom: 0;
+            right: 0;
+            border-width: 0 3px 3px 0;
+            border-radius: 0 0 4px 0;
+        }
+
+        .scan-line-anim {
+            position: absolute;
+            left: 4px;
+            right: 4px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            animation: scanAnim 2s ease-in-out infinite;
+            border-radius: 2px;
+        }
+
+        @keyframes scanAnim {
+            0% {
+                top: 4px;
+            }
+
+            50% {
+                top: calc(100% - 6px);
+            }
+
+            100% {
+                top: 4px;
+            }
+        }
+
+        .scan-hint-overlay {
+            position: absolute;
+            bottom: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 0, 0, 0.7);
+            color: var(--gold);
+            font-size: 11px;
+            letter-spacing: 1px;
+            padding: 5px 14px;
+            border-radius: 20px;
+            white-space: nowrap;
+        }
+
+        /* IDLE STATE */
+        .scanner-idle {
+            padding: 60px 24px;
+            text-align: center;
+        }
+
+        .idle-icon {
+            font-size: 64px;
+            margin-bottom: 16px;
+            opacity: 0.5;
+        }
+
+        .idle-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 24px;
+            color: var(--muted);
+            margin-bottom: 8px;
+        }
+
+        .idle-sub {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.25);
+        }
+
+        /* hidden canvas for processing */
+        #scanCanvas {
+            display: none;
+        }
+
+        /* ── RESULT CARD ── */
+        .result-card {
+            border-radius: 20px;
+            overflow: hidden;
+            display: none;
+            animation: resultIn 0.4s ease;
+        }
+
+        .result-card.show {
+            display: block;
+        }
+
+        @keyframes resultIn {
+            from {
+                opacity: 0;
+                transform: translateY(16px) scale(0.98);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* VALID */
+        .result-card.valid {
+            background: linear-gradient(135deg, rgba(22, 163, 74, 0.15), rgba(22, 163, 74, 0.05));
+            border: 2px solid rgba(22, 163, 74, 0.4);
+        }
+
+        .result-card.invalid {
+            background: linear-gradient(135deg, rgba(220, 38, 38, 0.15), rgba(220, 38, 38, 0.05));
+            border: 2px solid rgba(220, 38, 38, 0.4);
+        }
+
+        .result-top {
+            padding: 32px;
+            text-align: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .result-icon {
+            font-size: 64px;
+            margin-bottom: 12px;
+        }
+
+        .result-label {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .result-card.valid .result-label {
+            color: #4ade80;
+        }
+
+        .result-card.invalid .result-label {
+            color: #f87171;
+        }
+
+        .result-reason {
+            font-size: 14px;
+            color: var(--muted);
+        }
+
+        .result-body {
+            padding: 24px 32px;
+        }
+
+        .result-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .result-field-label {
+            font-size: 10px;
+            font-weight: 500;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 4px;
+        }
+
+        .result-field-value {
+            font-size: 16px;
+            font-weight: 500;
+            color: var(--text);
+        }
+
+        /* Expiry bar */
+        .expiry-section {
+            background: rgba(255, 255, 255, 0.04);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 20px;
+        }
+
+        .expiry-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .expiry-label {
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .expiry-value {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .expiry-bar {
+            height: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .expiry-fill {
+            height: 100%;
+            border-radius: 3px;
+            transition: width 0.8s ease;
+        }
+
+        .result-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-scan-again {
+            flex: 1;
+            background: var(--maroon);
+            color: var(--white);
+            border: none;
+            padding: 14px;
+            border-radius: 10px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-scan-again:hover {
+            background: var(--maroon-dark);
+        }
+
+        /* Recent scans */
+        .recent-section {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 20px 24px;
+            margin-top: 20px;
+        }
+
+        .recent-title {
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 16px;
+        }
+
+        .recent-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .recent-item:last-child {
+            border-bottom: none;
+        }
+
+        .recent-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .recent-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+
+        .recent-icon.ok {
+            background: rgba(22, 163, 74, 0.15);
+        }
+
+        .recent-icon.fail {
+            background: rgba(220, 38, 38, 0.15);
+        }
+
+        .recent-name {
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .recent-area {
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .recent-time {
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .recent-badge {
+            font-size: 11px;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-weight: 500;
+        }
+
+        .recent-badge.ok {
+            background: rgba(22, 163, 74, 0.15);
+            color: #4ade80;
+        }
+
+        .recent-badge.fail {
+            background: rgba(220, 38, 38, 0.15);
+            color: #f87171;
+        }
+
+        .no-recent {
+            text-align: center;
+            color: var(--muted);
+            font-size: 13px;
+            padding: 16px 0;
+        }
+
+        @media (max-width: 500px) {
+            .result-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .app-header {
+                padding: 12px 16px;
+            }
+
+            .scanner-main {
+                padding: 24px 16px;
+            }
+
+            .header-right {
+                gap: 8px;
+            }
+
+            .driver-badge {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ═══ LOGIN ═══ -->
+    <div id="loginScreen">
+        <div class="login-card">
+            <div class="login-top">
+                <span class="login-icon">🚌</span>
+                <div class="login-title">Driver Portal</div>
+                <div class="login-sub">Vimal Jyoti Engineering College</div>
+            </div>
+            <div class="login-body">
+                <div class="hint-box">Driver ID: <strong>DRIVER</strong> &nbsp;|&nbsp; PIN: <strong>vjec123</strong>
+                </div>
+                <div class="error-box" id="loginError"></div>
+                <div class="form-group">
+                    <label class="form-label">Driver ID</label>
+                    <input type="text" class="form-input" id="driverId" placeholder="Enter driver ID" value="DRIVER" />
+                </div>
+                <div class="form-group">
+                    <label class="form-label">PIN / Password</label>
+                    <input type="password" class="form-input" id="driverPin" placeholder="Enter PIN"
+                        onkeydown="if(event.key==='Enter') doDriverLogin()" />
+                </div>
+                <button class="btn-login" onclick="doDriverLogin()">🔑 Open Scanner Portal</button>
+                <div class="back-link" style="margin-top:16px;">
+                    <a href="index.html">← Back to main site</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══ DRIVER APP ═══ -->
+    <div id="driverApp">
+        <header class="app-header">
+            <div class="app-brand">
+                <div class="app-logo">VJEC</div>
+                <div>
+                    <div class="app-title">Driver Portal</div>
+                    <div class="app-sub">Bus Pass Scanner</div>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="driver-badge" id="driverNameBadge">🚌 Driver</div>
+                <button class="btn-logout" onclick="doLogout()">Sign Out</button>
+            </div>
+        </header>
+
+        <div class="scanner-main">
+            <div class="scanner-header">
+                <h1>Scan Bus Pass</h1>
+                <p>Point camera at the student's QR code to verify instantly</p>
+            </div>
+
+            <!-- SCANNER BOX -->
+            <div class="scanner-box">
+                <div class="scanner-controls">
+                    <div class="scanner-status-indicator">
+                        <div class="status-dot" id="statusDot"></div>
+                        <span id="statusText" style="color:var(--muted)">Camera off</span>
+                    </div>
+                    <button class="btn-scan" id="scanBtn" onclick="toggleScanner()">
+                        📷 Open Scanner
+                    </button>
+                </div>
+
+                <!-- VIDEO -->
+                <div class="video-container" id="videoContainer">
+                    <video id="scannerVideo" autoplay muted playsinline></video>
+                    <canvas id="scanCanvas"></canvas>
+                    <div class="video-overlay">
+                        <div class="viewfinder">
+                            <div class="vf-corner tl"></div>
+                            <div class="vf-corner tr"></div>
+                            <div class="vf-corner bl"></div>
+                            <div class="vf-corner br"></div>
+                            <div class="scan-line-anim"></div>
+                        </div>
+                    </div>
+                    <div class="scan-hint-overlay">Align QR code within the frame</div>
+                </div>
+
+                <!-- IDLE -->
+                <div class="scanner-idle" id="scannerIdle">
+                    <div class="idle-icon">📷</div>
+                    <div class="idle-title">Scanner Ready</div>
+                    <div class="idle-sub">Press "Open Scanner" to start camera</div>
+                </div>
+            </div>
+
+            <!-- RESULT -->
+            <div class="result-card" id="resultCard">
+                <div class="result-top">
+                    <div class="result-icon" id="resultIcon"></div>
+                    <div class="result-label" id="resultLabel"></div>
+                    <div class="result-reason" id="resultReason"></div>
+                </div>
+                <div class="result-body">
+                    <div class="result-grid" id="resultGrid"></div>
+                    <div class="expiry-section" id="expirySection" style="display:none;">
+                        <div class="expiry-row">
+                            <span class="expiry-label">⏱ Time Remaining</span>
+                            <span class="expiry-value" id="expiryValue"></span>
+                        </div>
+                        <div class="expiry-bar">
+                            <div class="expiry-fill" id="expiryFill"></div>
+                        </div>
+                        <div style="font-size:11px;color:var(--muted);margin-top:8px;" id="expiryDate"></div>
+                    </div>
+                    <div class="result-actions">
+                        <button class="btn-scan-again" onclick="scanAgain()">📷 Scan Next Passenger</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RECENT SCANS -->
+            <div class="recent-section">
+                <div class="recent-title">Recent Scans</div>
+                <div id="recentList">
+                    <div class="no-recent">No scans yet this session</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ── AUTH ──
+        const DRIVER_CREDENTIALS = { DRIVER: 'vjec123' };
+
+        function doDriverLogin() {
+            const id = document.getElementById('driverId').value.trim().toUpperCase();
+            const pin = document.getElementById('driverPin').value;
+            const errEl = document.getElementById('loginError');
+            errEl.classList.remove('show');
+
+            if (!id || !pin) {
+                errEl.textContent = 'Please enter Driver ID and PIN';
+                errEl.classList.add('show');
+                return;
+            }
+
+            if (DRIVER_CREDENTIALS[id] && DRIVER_CREDENTIALS[id] === pin) {
+                document.getElementById('loginScreen').style.display = 'none';
+                document.getElementById('driverApp').style.display = 'block';
+                document.getElementById('driverNameBadge').textContent = '🚌 ' + id;
+            } else {
+                errEl.textContent = 'Invalid Driver ID or PIN';
+                errEl.classList.add('show');
+                document.getElementById('driverPin').value = '';
+            }
+        }
+
+        function doLogout() {
+            stopScanner();
+            document.getElementById('driverApp').style.display = 'none';
+            document.getElementById('loginScreen').style.display = 'flex';
+            document.getElementById('driverPin').value = '';
+        }
+
+        // ── SCANNER ──
+        let videoStream = null;
+        let scanInterval = null;
+        let isScanning = false;
+        let lastScannedId = null;
+        let scanCooldown = false;
+        const recentScans = [];
+
+        async function toggleScanner() {
+            if (isScanning) {
+                stopScanner();
+            } else {
+                await startScanner();
+            }
+        }
+
+        async function startScanner() {
+            const btn = document.getElementById('scanBtn');
+            const statusDot = document.getElementById('statusDot');
+            const statusText = document.getElementById('statusText');
+            const videoContainer = document.getElementById('videoContainer');
+            const idle = document.getElementById('scannerIdle');
+
+            btn.textContent = '⏳ Starting...';
+            btn.disabled = true;
+            statusText.textContent = 'Requesting camera...';
+
+            try {
+                videoStream = await navigator.mediaDevices.getUserMedia({
+                    video: {
+                        facingMode: { ideal: 'environment' },
+                        width: { ideal: 1280 },
+                        height: { ideal: 720 }
+                    }
+                });
+
+                const video = document.getElementById('scannerVideo');
+                video.srcObject = videoStream;
+                await video.play();
+
+                isScanning = true;
+                videoContainer.classList.add('active');
+                idle.style.display = 'none';
+
+                btn.textContent = '⏹ Stop Scanner';
+                btn.disabled = false;
+                btn.className = 'btn-scan stop';
+                statusDot.classList.add('active');
+                statusText.textContent = 'Scanning...';
+                statusText.style.color = '#4ade80';
+
+                // Hide previous result
+                document.getElementById('resultCard').classList.remove('show');
+
+                // Start scanning loop
+                scanInterval = setInterval(scanFrame, 200);
+
+            } catch (err) {
+                console.error(err);
+                btn.textContent = '📷 Open Scanner';
+                btn.disabled = false;
+                statusText.textContent = 'Camera error';
+                statusText.style.color = '#f87171';
+                statusDot.classList.add('error');
+
+                // Fallback: allow manual paste
+                showManualInput();
+            }
+        }
+
+        function stopScanner() {
+            if (videoStream) {
+                videoStream.getTracks().forEach(t => t.stop());
+                videoStream = null;
+            }
+            if (scanInterval) {
+                clearInterval(scanInterval);
+                scanInterval = null;
+            }
+
+            isScanning = false;
+            const btn = document.getElementById('scanBtn');
+            const statusDot = document.getElementById('statusDot');
+            const statusText = document.getElementById('statusText');
+            const videoContainer = document.getElementById('videoContainer');
+            const idle = document.getElementById('scannerIdle');
+
+            btn.textContent = '📷 Open Scanner';
+            btn.disabled = false;
+            btn.className = 'btn-scan';
+            statusDot.className = 'status-dot';
+            statusText.textContent = 'Camera off';
+            statusText.style.color = 'var(--muted)';
+            videoContainer.classList.remove('active');
+            idle.style.display = 'block';
+
+            const video = document.getElementById('scannerVideo');
+            video.srcObject = null;
+        }
+
+        function scanFrame() {
+            if (!isScanning || scanCooldown) return;
+
+            const video = document.getElementById('scannerVideo');
+            const canvas = document.getElementById('scanCanvas');
+
+            if (video.readyState !== video.HAVE_ENOUGH_DATA) return;
+
+            canvas.width = video.videoWidth;
+            canvas.height = video.videoHeight;
+
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+
+            const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+            const code = jsQR(imageData.data, imageData.width, imageData.height, {
+                inversionAttempts: 'dontInvert'
+            });
+
+            if (code && code.data) {
+                handleQRData(code.data);
+            }
+        }
+
+        async function handleQRData(rawData) {
+            if (scanCooldown) return;
+            scanCooldown = true;
+
+            let passId = rawData;
+            try {
+                const parsed = JSON.parse(rawData);
+                if (parsed.pass_id) passId = parsed.pass_id;
+            } catch (e) { }
+
+            if (passId === lastScannedId) {
+                setTimeout(() => { scanCooldown = false; }, 2000);
+                return;
+            }
+
+            lastScannedId = passId;
+
+            // Flash feedback
+            document.getElementById('statusText').textContent = '✓ QR Detected! Verifying...';
+            document.getElementById('statusDot').style.background = var_gold();
+
+            try {
+                const res = await fetch('/api/verify-pass', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ pass_id: passId })
+                });
+                const data = await res.json();
+                stopScanner();
+                showResult(data);
+            } catch (e) {
+                stopScanner();
+                showResult({ valid: false, reason: 'Server error. Check connection.' });
+            }
+
+            setTimeout(() => { scanCooldown = false; }, 3000);
+        }
+
+        function var_gold() { return '#C9A84C'; }
+
+        function getExpiryInfo(expires_at) {
+            const diff = new Date(expires_at) - new Date();
+            if (diff <= 0) return { label: 'EXPIRED', pct: 0, color: '#f87171' };
+            const hrs = Math.floor(diff / 3600000);
+            const mins = Math.floor((diff % 3600000) / 60000);
+            const pct = Math.min(100, (diff / (24 * 3600000)) * 100);
+            const color = pct > 50 ? '#4ade80' : pct > 20 ? '#fbbf24' : '#f87171';
+            return { label: hrs + 'h ' + mins + 'm remaining', pct, color };
+        }
+
+        function showResult(data) {
+            const card = document.getElementById('resultCard');
+            const icon = document.getElementById('resultIcon');
+            const label = document.getElementById('resultLabel');
+            const reason = document.getElementById('resultReason');
+            const grid = document.getElementById('resultGrid');
+            const expirySection = document.getElementById('expirySection');
+
+            card.className = 'result-card show ' + (data.valid ? 'valid' : 'invalid');
+
+            if (data.valid) {
+                const p = data.pass;
+                const exp = getExpiryInfo(p.expires_at);
+
+                icon.textContent = '✅';
+                label.textContent = 'PASS VALID';
+                reason.textContent = 'Student is authorised to board';
+
+                grid.innerHTML = `
+        <div>
+          <div class="result-field-label">Student Name</div>
+          <div class="result-field-value">${p.student_name}</div>
+        </div>
+        <div>
+          <div class="result-field-label">Student ID</div>
+          <div class="result-field-value">${p.student_id}</div>
+        </div>
+        <div>
+          <div class="result-field-label">Route / Area</div>
+          <div class="result-field-value">${p.area}</div>
+        </div>
+        <div>
+          <div class="result-field-label">Amount Paid</div>
+          <div class="result-field-value" style="color:var(--gold)">₹${p.amount}</div>
+        </div>
+      `;
+
+                expirySection.style.display = 'block';
+                document.getElementById('expiryValue').textContent = exp.label;
+                document.getElementById('expiryValue').style.color = exp.color;
+                document.getElementById('expiryFill').style.width = exp.pct + '%';
+                document.getElementById('expiryFill').style.background = exp.color;
+                document.getElementById('expiryDate').textContent = 'Expires: ' + new Date(p.expires_at).toLocaleString('en-IN');
+
+                addRecentScan(p.student_name, p.area, true);
+            } else {
+                icon.textContent = '❌';
+                label.textContent = 'PASS INVALID';
+                reason.textContent = data.reason || 'This pass cannot be accepted';
+                expirySection.style.display = 'none';
+
+                if (data.pass) {
+                    grid.innerHTML = `
+          <div>
+            <div class="result-field-label">Student Name</div>
+            <div class="result-field-value" style="color:var(--muted)">${data.pass.student_name}</div>
+          </div>
+          <div>
+            <div class="result-field-label">Reason</div>
+            <div class="result-field-value" style="color:#f87171">${data.reason}</div>
+          </div>
+        `;
+                    addRecentScan(data.pass.student_name, data.pass.area, false);
+                } else {
+                    grid.innerHTML = `
+          <div style="grid-column:1/-1;">
+            <div class="result-field-label">Reason</div>
+            <div class="result-field-value" style="color:#f87171">${data.reason}</div>
+          </div>
+        `;
+                }
+            }
+
+            // Scroll to result
+            card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function scanAgain() {
+            document.getElementById('resultCard').classList.remove('show');
+            lastScannedId = null;
+            startScanner();
+        }
+
+        function addRecentScan(name, area, valid) {
+            const now = new Date();
+            const timeStr = now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+            recentScans.unshift({ name, area, valid, time: timeStr });
+            if (recentScans.length > 5) recentScans.pop();
+            renderRecentScans();
+        }
+
+        function renderRecentScans() {
+            const list = document.getElementById('recentList');
+            if (!recentScans.length) {
+                list.innerHTML = '<div class="no-recent">No scans yet this session</div>';
+                return;
+            }
+            list.innerHTML = recentScans.map(s => `
+      <div class="recent-item">
+        <div class="recent-left">
+          <div class="recent-icon ${s.valid ? 'ok' : 'fail'}">${s.valid ? '✅' : '❌'}</div>
+          <div>
+            <div class="recent-name">${s.name}</div>
+            <div class="recent-area">${s.area || 'Unknown area'}</div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <div class="recent-time">${s.time}</div>
+          <div class="recent-badge ${s.valid ? 'ok' : 'fail'}">${s.valid ? 'Valid' : 'Invalid'}</div>
+        </div>
+      </div>
+    `).join('');
+        }
+
+        // Manual input fallback (when camera not available)
+        function showManualInput() {
+            const idle = document.getElementById('scannerIdle');
+            idle.innerHTML = `
+      <div style="padding:24px 0;text-align:center;">
+        <div style="font-size:40px;margin-bottom:12px;opacity:0.5;">📋</div>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--muted);margin-bottom:6px;">Camera not available</div>
+        <div style="font-size:13px;color:rgba(255,255,255,0.25);margin-bottom:20px;">Paste Pass ID manually to verify</div>
+        <input type="text" id="manualInput" placeholder="Paste Pass ID here..."
+          style="width:100%;max-width:360px;padding:14px 16px;background:var(--surface2);border:1.5px solid var(--border);border-radius:10px;font-family:'Outfit',sans-serif;font-size:14px;color:var(--text);outline:none;text-align:center;"
+          oninput="handleManualInput(this.value)"/>
+        <div style="margin-top:12px;">
+          <button onclick="verifyManual()" style="background:var(--maroon);color:var(--white);border:none;padding:13px 32px;border-radius:10px;font-family:'Outfit',sans-serif;font-size:14px;cursor:pointer;">
+            🔍 Verify Pass
+          </button>
+        </div>
+      </div>
+    `;
+        }
+
+        let manualTimer = null;
+        function handleManualInput(val) {
+            clearTimeout(manualTimer);
+            if (val.length > 30) manualTimer = setTimeout(verifyManual, 600);
+        }
+
+        async function verifyManual() {
+            const input = document.getElementById('manualInput')?.value?.trim();
+            if (!input) return;
+            let passId = input;
+            try { const p = JSON.parse(input); if (p.pass_id) passId = p.pass_id; } catch (e) { }
+            try {
+                const res = await fetch('/api/verify-pass', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ pass_id: passId })
+                });
+                const data = await res.json();
+                showResult(data);
+            } catch (e) {
+                showResult({ valid: false, reason: 'Server error. Check connection.' });
+            }
+        }
+
+        // Enter key on login
+        document.getElementById('driverPin').addEventListener('keydown', e => {
+            if (e.key === 'Enter') doDriverLogin();
+        });
+    </script>
+
+</body>
+
+</html>
